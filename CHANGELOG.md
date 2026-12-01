@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-01
+
+### Changed
+
+- Updated `laravel/mcp` to 1.2.1 and `laravel/framework` to 13.44.1, including related
+  Guzzle, email-validator, prompts, CommonMark and dotenv dependency updates.
+- Updated development dependencies: `phpunit/phpunit` 13.4.8 and `laravel/pao` 1.1.6.
+- Updated CodeQL Action to 4.39.4 and OpenSSF Scorecard Action to 2.6.0, retaining full commit SHA pins.
+
 ## [1.0.5] - 2026-11-18
 
 ### Added
@@ -93,7 +102,8 @@ First public release.
 - The container refuses to start without `APP_KEY` or with `APP_PORT=9000`.
 - English and Turkish documentation.
 
-[Unreleased]: https://github.com/bahricanli/imap-mcp/compare/v1.0.5...HEAD
+[Unreleased]: https://github.com/bahricanli/imap-mcp/compare/v1.0.6...HEAD
+[1.0.6]: https://github.com/bahricanli/imap-mcp/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/bahricanli/imap-mcp/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/bahricanli/imap-mcp/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/bahricanli/imap-mcp/compare/v1.0.2...v1.0.3
