@@ -6,6 +6,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-02
+
+### Security
+
+- Message moves and permanent deletion now affect only the selected UIDs. Operations that require
+  UID-scoped deletion fail before changing the mailbox if the IMAP server does not advertise that capability.
+- IMAP connections block private, loopback and other special-purpose IP addresses by default.
+  If you already use an internal IMAP server, add its exact host and port to `IMAP_ALLOWED_ENDPOINTS` before
+  upgrading. See the [administrator guide](https://github.com/bahricanli/imap-mcp/blob/v1.0.7/docs/admin.md#access-to-internal-imap-servers).
+- Changing your password invalidates other browser sessions and keeps the current session open.
+
+### Fixed
+
+- `get-email` fetches only the text parts needed for the message body and gets attachment names,
+  MIME types and sizes from IMAP metadata.
+
+### Changed
+
+- Updated Laravel MCP to 1.3.0, Laravel Framework to 13.45.0, and related dependencies including Symfony 8.2.
+- Updated CodeQL Action to 4.39.5, retaining full commit SHA pins.
+- The PHP `sockets` extension is required for hostname resolution and is included in the Docker image.
+
 ## [1.0.6] - 2026-12-01
 
 ### Changed
@@ -102,7 +124,8 @@ First public release.
 - The container refuses to start without `APP_KEY` or with `APP_PORT=9000`.
 - English and Turkish documentation.
 
-[Unreleased]: https://github.com/bahricanli/imap-mcp/compare/v1.0.6...HEAD
+[Unreleased]: https://github.com/bahricanli/imap-mcp/compare/v1.0.7...HEAD
+[1.0.7]: https://github.com/bahricanli/imap-mcp/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/bahricanli/imap-mcp/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/bahricanli/imap-mcp/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/bahricanli/imap-mcp/compare/v1.0.3...v1.0.4
