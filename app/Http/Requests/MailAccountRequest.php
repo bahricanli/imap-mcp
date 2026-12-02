@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Services\ImapConnectionPolicy;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -21,7 +23,11 @@ class MailAccountRequest extends FormRequest
                 'required', 'string', 'max:40', 'regex:/^[a-z0-9][a-z0-9._-]*$/',
                 Rule::unique('mail_accounts')->where('user_id', $this->user()->id)->ignore($account?->id),
             ],
-            'host'          => ['required', 'string', 'max:255', 'regex:/^[A-Za-z0-9.-]+$/'],
+            'host'          => ['required', 'string', 'max:255', function (string $attribute, mixed $value, Closure $fail): void {
+                if (is_string($value) && ImapConnectionPolicy::normalizeHost($value) === null) {
+                    $fail('Geçerli bir IMAP sunucu adı veya IP adresi gir.');
+                }
+            }],
             'port'          => ['required', 'integer', 'between:1,65535'],
             'encryption'    => ['required', Rule::in(['ssl', 'tls', 'starttls', 'none'])],
             'username'      => ['required', 'string', 'max:255'],
@@ -39,7 +45,6 @@ class MailAccountRequest extends FormRequest
         return [
             'label.regex'       => 'Label küçük harf, rakam, nokta, tire veya alt çizgiden oluşmalı (örn. kalehost).',
             'label.unique'      => 'Bu label ile başka bir hesabın var.',
-            'host.regex'        => 'Geçerli bir sunucu adı gir (örn. mail.kalehost.net).',
             'password.required' => 'IMAP şifresi gerekli.',
         ];
     }

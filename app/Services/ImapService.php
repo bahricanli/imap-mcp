@@ -10,6 +10,8 @@ use Illuminate\Support\Str;
 use RuntimeException;
 use Webklex\PHPIMAP\Client;
 use Webklex\PHPIMAP\ClientManager;
+use Webklex\PHPIMAP\Connection\Protocols\ImapProtocol;
+use Webklex\PHPIMAP\Exceptions\ConnectionFailedException;
 use Webklex\PHPIMAP\Folder;
 use Webklex\PHPIMAP\IMAP;
 use Webklex\PHPIMAP\Message;
@@ -44,7 +46,7 @@ class ImapService
     /** Çöp klasörünü otomatik bulmak için denenecek adlar (öncelik sırasıyla). */
     private const TRASH_NAMES = ['trash', 'deleted items', 'deleted messages', 'deleted', 'çöp', 'çöp kutusu', 'silinmiş öğeler', 'bin'];
 
-    public function __construct(private ClientManager $manager) {}
+    public function __construct(private ClientManager $manager, private ImapConnectionPolicy $connectionPolicy) {}
 
     // ---------------------------------------------------------------- hesaplar
 
@@ -81,8 +83,8 @@ class ImapService
 
     public function connect(MailAccount $account): Client
     {
-        $client = $this->manager->make([
-            'host'          => $account->host,
+        $endpoint = $this->connectionPolicy->resolve($account->host, $account->port);
+        $options = [
             'port'          => $account->port,
             'encryption'    => $account->encryption === 'none' ? false : $account->encryption,
             'validate_cert' => $account->validate_cert,
@@ -90,11 +92,22 @@ class ImapService
             'password'      => $account->password,
             'protocol'      => 'imap',
             'timeout'       => 20,
-        ]);
+            'ssl_options'   => ['peer_name' => $endpoint['peer']],
+        ];
 
-        $client->connect();
-
-        return $client;
+        $addresses = $endpoint['addresses'];
+        while (true) {
+            $ip = array_shift($addresses);
+            // Soket yalnızca denetlenen IP'ye bağlanır; TLS sunucuyu asıl adıyla doğrular.
+            $client = $this->manager->make($options + ['host' => str_contains($ip, ':') ? "[{$ip}]" : $ip]);
+            try {
+                return $client->connect();
+            } catch (ConnectionFailedException $e) {
+                if ($addresses === []) {
+                    throw $e;
+                }
+            }
+        }
     }
 
     // ---------------------------------------------------------------- okuma
@@ -171,22 +184,26 @@ class ImapService
 
     public function message(Client $client, string $folderPath, int $uid): array
     {
-        $message = $this->folder($client, $folderPath)->query()->leaveUnread()->getMessageByUid($uid);
+        $folder = $this->folder($client, $folderPath);
+        $connection = $this->openUidFolder($client, $folder);
+        $message = $folder->query()->leaveUnread()->setFetchBody(false)->getMessageByUid($uid);
+        $content = (new ImapMessageContent($connection, $uid, $message->getDecoder(), $message->getHeader()))->read();
 
-        $body = $message->hasTextBody()
-            ? $message->getTextBody()
-            : strip_tags(Str::replace(['<br>', '<br/>', '<br />', '</p>'], "\n", $message->getHTMLBody() ?? ''));
-
+        $body = $content['body'];
+        if ($content['html']) {
+            $body = strip_tags(Str::replace(['<br>', '<br/>', '<br />', '</p>'], "\n", $body));
+        }
         $body = trim(preg_replace("/\n{3,}/", "\n\n", $body));
+
+        $attachments = $content['attachments'];
+        foreach ($attachments as $index => $attachment) {
+            $attachments[$index]['name'] = $this->decodeHeader($attachment['name']);
+        }
 
         return $this->summary($message) + [
             'cc'          => $this->addresses($message->getCc()),
             'body'        => Str::limit($body, self::BODY_LIMIT, "\n…[kesildi]"),
-            'attachments' => $message->getAttachments()->map(fn ($a) => [
-                'name' => $a->getName(),
-                'mime' => $a->getMimeType(),
-                'size' => $a->getSize(),
-            ])->values()->all(),
+            'attachments' => $attachments,
         ];
     }
 
@@ -242,8 +259,17 @@ class ImapService
             throw new RuntimeException('Kaynak ve hedef klasör aynı.');
         }
 
-        $client->openFolder($from->path, force_select: true);
-        $client->getConnection()->moveManyMessages($uids, $to->path, IMAP::ST_UID)->validatedData();
+        $connection = $this->openUidFolder($client, $from);
+        $capabilities = $this->capabilities($connection);
+
+        if (in_array('MOVE', $capabilities, true) || in_array('IMAP4REV2', $capabilities, true)) {
+            // Webklex'in MOVE yardımcısı klasör genelinde EXPUNGE çalıştırabilir.
+            $connection->requestAndResponse('UID MOVE', [implode(',', $uids), $connection->escapeString($to->path)], true)->validatedData();
+        } else {
+            $this->requireUidExpunge($capabilities);
+            $connection->copyManyMessages($uids, $to->path, IMAP::ST_UID)->validatedData();
+            $this->expungeUids($connection, $uids);
+        }
 
         $this->audit($account, 'move', ['from' => $from->full_name, 'to' => $to->full_name, 'uids' => $uids]);
 
@@ -278,12 +304,9 @@ class ImapService
             );
         }
 
-        $client->openFolder($from->path, force_select: true);
-        $connection = $client->getConnection();
-        foreach ($uids as $uid) {
-            $connection->store(['\Deleted'], $uid, $uid, '+', true, IMAP::ST_UID)->validatedData();
-        }
-        $connection->expunge()->validatedData();
+        $connection = $this->openUidFolder($client, $from);
+        $this->requireUidExpunge($this->capabilities($connection));
+        $this->expungeUids($connection, $uids);
 
         $this->audit($account, 'delete-permanent', ['folder' => $from->full_name, 'uids' => $uids]);
 
@@ -314,6 +337,38 @@ class ImapService
     }
 
     // ---------------------------------------------------------------- yardımcılar
+
+    private function openUidFolder(Client $client, Folder $folder): ImapProtocol
+    {
+        $client->openFolder($folder->path, force_select: true);
+        $connection = $client->getConnection();
+
+        if (! $connection instanceof ImapProtocol) {
+            throw new RuntimeException('Bu IMAP bağlantısı gereken UID işlemini desteklemiyor.');
+        }
+
+        return $connection;
+    }
+
+    private function capabilities(ImapProtocol $connection): array
+    {
+        return array_map('strtoupper', $connection->getCapabilities()->validatedData());
+    }
+
+    private function requireUidExpunge(array $capabilities): void
+    {
+        if (! in_array('UIDPLUS', $capabilities, true) && ! in_array('IMAP4REV2', $capabilities, true)) {
+            throw new RuntimeException('IMAP sunucusu UID EXPUNGE (UIDPLUS veya IMAP4rev2) desteklemiyor.');
+        }
+    }
+
+    /** @param int[] $uids */
+    private function expungeUids(ImapProtocol $connection, array $uids): void
+    {
+        $set = implode(',', $uids);
+        $connection->requestAndResponse('UID STORE', [$set, '+FLAGS.SILENT', '(\Deleted)'], true)->validatedData();
+        $connection->requestAndResponse('UID EXPUNGE', [$set], true)->validatedData();
+    }
 
     public function folder(Client $client, string $path): Folder
     {

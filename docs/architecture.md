@@ -51,6 +51,7 @@ without write access never see them.
 - Folder names are handled in UTF-8 for the AI and in UTF7-IMAP towards the server.
 - MIME-encoded subjects and sender names (RFC 2047) are decoded; search results are sorted newest first.
 - Without criteria, a search covers the last 7 days. Bodies are cut at 20,000 characters.
+- `get-email` downloads only the selected text parts of the body. Attachment media types and sizes come from IMAP metadata. The size is the number of bytes in the transfer encoding reported by the server.
 - At most 50 messages per write call (`MAX_BATCH`).
 - Deleting moves to Trash; permanent deletion only works on messages already in Trash. System folders and
   non-empty folders cannot be deleted.

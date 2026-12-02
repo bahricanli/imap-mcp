@@ -50,6 +50,7 @@ kullanıcılar bu araçları hiç görmez.
 - Klasör adları yapay zeka tarafında UTF-8, sunucu tarafında UTF7-IMAP olarak işlenir.
 - MIME kodlu konu ve gönderen adları (RFC 2047) çözülür; arama sonuçları en yeniden eskiye sıralanır.
 - Kriter verilmezse arama son 7 güne bakar. Gövde 20.000 karakterde kesilir.
+- `get-email` yalnızca gövde için seçilen metin parçalarını indirir. Eklerin MIME türü ve boyutu IMAP meta verisinden gelir. Boyut, sunucunun bildirdiği aktarım kodlamasındaki bayt sayısıdır.
 - Yazma çağrısı başına en fazla 50 mesaj (`MAX_BATCH`).
 - Silme Çöp'e taşır; kalıcı silme yalnızca zaten Çöp'te olan mesajlarda çalışır. Sistem klasörleri ve dolu
   klasörler silinemez.

@@ -14,6 +14,16 @@ using the pre-built image):
 docker compose exec mail-mcp php artisan mail:create-user
 ```
 
+## Access to internal IMAP servers
+
+By default, the application blocks IMAP connections to private, loopback, and other special-purpose IP addresses. The same rule applies to hostnames that resolve to those addresses. List trusted internal endpoints in `.env` as comma-separated host and port pairs.
+
+```dotenv
+IMAP_ALLOWED_ENDPOINTS="imap.intranet.example:993,10.0.0.15:993,[fd00::15]:993"
+```
+
+Each entry matches the exact hostname or IP and port. A hostname entry trusts the DNS answers for that name. With Docker, recreate the container after changing `.env`. If you cache Laravel configuration with Artisan, refresh it with `php artisan config:cache`.
+
 ## Commands
 
 | Command | What it does |

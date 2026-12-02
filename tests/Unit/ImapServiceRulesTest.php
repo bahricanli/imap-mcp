@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Services\ImapConnectionPolicy;
 use App\Services\ImapService;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -12,7 +13,7 @@ class ImapServiceRulesTest extends TestCase
 {
     private function service(): ImapService
     {
-        return new ImapService(new ClientManager);
+        return new ImapService(new ClientManager, new ImapConnectionPolicy);
     }
 
     public static function trashCases(): array

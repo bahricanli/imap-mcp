@@ -12,6 +12,7 @@ use Mockery;
 use RuntimeException;
 use Tests\TestCase;
 use Webklex\PHPIMAP\Client;
+use Webklex\PHPIMAP\ClientManager;
 
 class AccountsUiTest extends TestCase
 {
@@ -76,6 +77,20 @@ class AccountsUiTest extends TestCase
         $this->actingAs($user)->from('/panel/accounts/create')->post('/panel/accounts', $this->payload())
             ->assertRedirect('/panel/accounts/create')
             ->assertSessionHas('error', fn ($e) => str_contains($e, 'şifre hatalı'));
+
+        $this->assertDatabaseCount('mail_accounts', 0);
+    }
+
+    public function test_private_host_is_rejected_before_creating_account(): void
+    {
+        config(['imap-connections.allowed_endpoints' => []]);
+        $this->mock(ClientManager::class)->shouldNotReceive('make');
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->from('/panel/accounts/create')
+            ->post('/panel/accounts', $this->payload(['host' => '[::1]']))
+            ->assertRedirect('/panel/accounts/create')
+            ->assertSessionHas('error', fn ($message) => str_contains($message, 'erişim engellendi'));
 
         $this->assertDatabaseCount('mail_accounts', 0);
     }

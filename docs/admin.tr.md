@@ -14,6 +14,16 @@ Docker'da her komutun başına `docker compose exec mail-mcp` ekle (hazır imaj 
 docker compose exec mail-mcp php artisan mail:create-user
 ```
 
+## İç IMAP sunucularına erişim
+
+Uygulama varsayılan olarak iç ağ, geri döngü ve diğer özel amaçlı IP adreslerine IMAP bağlantısını engeller. Bir sunucu adı bu adreslerden birine çözümlendiğinde aynı kural uygulanır. Güvenilen iç sunucuları `.env` dosyasında virgülle ayrılmış tam adres ve port çiftleriyle tanımla.
+
+```dotenv
+IMAP_ALLOWED_ENDPOINTS="imap.intranet.example:993,10.0.0.15:993,[fd00::15]:993"
+```
+
+Her giriş yalnızca belirtilen sunucu adı veya IP ve portla eşleşir. Sunucu adıyla verilen bir giriş, o adın DNS yanıtlarına güvenir. Docker kullanıyorsan `.env` değişikliğinden sonra konteyneri yeniden oluştur. Yapılandırmayı Artisan ile önbelleğe alıyorsan önbelleği `php artisan config:cache` ile yenile.
+
 ## Komutlar
 
 | Komut | Ne yapar |

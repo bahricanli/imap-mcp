@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->authenticateSessions();
+
         // Nginx Proxy Manager / Traefik arkasında: X-Forwarded-Proto/Host başlıklarına güven,
         // böylece OAuth keşif adresleri https:// ve doğru alan adıyla üretilir.
         $middleware->trustProxies(at: env('TRUSTED_PROXIES', '*'));

@@ -6,6 +6,7 @@ ENV AUTORUN_ENABLED=true \
     PHP_OPCACHE_ENABLE=1
 
 USER root
+RUN install-php-extensions sockets
 COPY --chmod=755 docker/entrypoint.d/ /etc/entrypoint.d/
 USER www-data
 
