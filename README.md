@@ -12,9 +12,9 @@
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-6E56CF" alt="Model Context Protocol server"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
   <a href="https://github.com/sponsors/bmericc"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="Sponsor"></a>
+    [![imap-mcp on Glama](https://glama.ai/mcp/servers/bahricanli/imap-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bahricanli/imap-mcp)
 </p>
 
-[![imap-mcp on Glama](https://glama.ai/mcp/servers/bahricanli/imap-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bahricanli/imap-mcp)
 
 An MCP server that exposes IMAP mailboxes to AI clients (Claude, ChatGPT, Cursor…), protected
 with OAuth 2.1. Built with Laravel 13, [laravel/mcp](https://github.com/laravel/mcp) and
