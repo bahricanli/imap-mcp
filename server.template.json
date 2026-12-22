@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bahricanli/imap-mcp",
+  "title": "IMAP MCP",
+  "description": "Search and read IMAP mailboxes with OAuth and optional per-account write access.",
+  "repository": {"url": "https://github.com/bahricanli/imap-mcp", "source": "github"},
+  "packages": [{
+    "registryType": "oci",
+    "transport": {"type": "streamable-http", "url": "http://localhost:8080/"},
+    "runtimeArguments": [
+      {"type": "named", "name": "-p", "value": "127.0.0.1:8080:8080"},
+      {"type": "named", "name": "-v", "value": "imap-mcp-storage:/var/www/html/storage"}
+    ],
+    "environmentVariables": [
+      {"name": "APP_KEY", "description": "Persistent Laravel base64 key for encrypting IMAP passwords", "isRequired": true, "isSecret": true},
+      {"name": "APP_URL", "description": "External HTTPS origin of your OAuth reverse proxy", "isRequired": true},
+      {"name": "DB_DATABASE", "value": "/var/www/html/storage/database.sqlite"},
+      {"name": "SESSION_SECURE_COOKIE", "value": "true"}
+    ]
+  }]
+}

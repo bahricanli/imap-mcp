@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-22
+
+### Added
+
+- OCI ownership label and tag-based publication to the MCP Registry.
+- Glama listing and an OAuth test for read-only account discovery.
+
 ## [1.0.7] - 2026-12-02
 
 ### Security
@@ -124,7 +131,8 @@ First public release.
 - The container refuses to start without `APP_KEY` or with `APP_PORT=9000`.
 - English and Turkish documentation.
 
-[Unreleased]: https://github.com/bahricanli/imap-mcp/compare/v1.0.7...HEAD
+[Unreleased]: https://github.com/bahricanli/imap-mcp/compare/v1.0.8...HEAD
+[1.0.8]: https://github.com/bahricanli/imap-mcp/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/bahricanli/imap-mcp/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/bahricanli/imap-mcp/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/bahricanli/imap-mcp/compare/v1.0.4...v1.0.5

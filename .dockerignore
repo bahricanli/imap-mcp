@@ -11,3 +11,7 @@ storage/framework/views/*
 database/database.sqlite
 tests
 docs
+
+.claude
+.env.*
+storage/app/*

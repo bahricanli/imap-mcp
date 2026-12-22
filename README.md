@@ -14,6 +14,8 @@
   <a href="https://github.com/sponsors/bmericc"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="Sponsor"></a>
 </p>
 
+[![imap-mcp on Glama](https://glama.ai/mcp/servers/bahricanli/imap-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bahricanli/imap-mcp)
+
 An MCP server that exposes IMAP mailboxes to AI clients (Claude, ChatGPT, Cursor…), protected
 with OAuth 2.1. Built with Laravel 13, [laravel/mcp](https://github.com/laravel/mcp) and
 [webklex/php-imap](https://github.com/Webklex/php-imap).
@@ -56,6 +58,14 @@ Claude finds the messages with `search-emails`, then calls
 `get-email(uid, move_to: "Invoices/2026", mark_seen: true)` for each one.
 
 ## Quick start (Docker)
+
+Use Linux containers on amd64 or arm64. The MCP endpoint is the root path
+`/` over Streamable HTTP. For OAuth, point your HTTPS reverse proxy at the
+container and set `APP_URL` to the external HTTPS origin. Keep the same
+`APP_KEY` across upgrades. Generate it once with `echo "base64:$(openssl rand -base64 32)"`.
+After connecting, try “List my mail accounts and show which allow writes.”
+To uninstall, run `docker compose -f docker-compose.release.yml down`.
+This preserves the storage volume containing accounts and OAuth keys.
 
 ```bash
 mkdir imap-mcp && cd imap-mcp

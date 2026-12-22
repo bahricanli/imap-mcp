@@ -2,6 +2,8 @@
 # AUTORUN_ENABLED=true açılışta migrate + config/route/view cache yapar.
 FROM serversideup/php:8.4-fpm-nginx@sha256:79d80de95e275a4664e7e1733a4d2aadb94bb793ee6190febb427bd335dd8084
 
+LABEL io.modelcontextprotocol.server.name="io.github.bahricanli/imap-mcp"
+
 ENV AUTORUN_ENABLED=true \
     PHP_OPCACHE_ENABLE=1
 

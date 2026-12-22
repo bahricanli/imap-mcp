@@ -90,6 +90,11 @@ class OAuthFlowTest extends TestCase
             ->assertSee('"name":"get-email"', false)
             ->assertDontSee('-tool"', false);
 
+        $this->postJson('/', [
+            'jsonrpc' => '2.0', 'id' => 3, 'method' => 'tools/call',
+            'params' => ['name' => 'list-accounts', 'arguments' => new \stdClass],
+        ], $headers)->assertOk()->assertJsonPath('result.structuredContent.accounts', []);
+
         // 8) Refresh token çalışır
         $this->postJson('/oauth/token', [
             'grant_type' => 'refresh_token', 'client_id' => $clientId, 'refresh_token' => $token['refresh_token'],
