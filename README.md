@@ -1,4 +1,4 @@
-🇬🇧 English | [🇹🇷 Türkçe](README.tr.md)
+🇬🇧 English | [🇹🇷 Türkçe](BENIOKU.md)
 
 # imap-mcp
 
