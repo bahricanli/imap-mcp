@@ -8,11 +8,12 @@
   <a href="https://github.com/bahricanli/imap-mcp/actions/workflows/docker.yml"><img src="https://github.com/bahricanli/imap-mcp/actions/workflows/docker.yml/badge.svg" alt="Docker image"></a>
   <a href="https://github.com/bahricanli/imap-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/bahricanli/imap-mcp" alt="Latest release"></a>
   <a href="https://github.com/bahricanli/imap-mcp/actions/workflows/tests.yml"><img src="https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white" alt="PHP 8.4"></a>
+    <a href="https://glama.ai/mcp/servers/bahricanli/imap-mcp"><img src="https://glama.ai/mcp/servers/bahricanli/imap-mcp/badges/score.svg" alt="imap-mcp on Glama">
   <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13"></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-6E56CF" alt="Model Context Protocol server"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
   <a href="https://github.com/sponsors/bmericc"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="Sponsor"></a>
-<a href="https://glama.ai/mcp/servers/bahricanli/imap-mcp"><img src="https://glama.ai/mcp/servers/bahricanli/imap-mcp/badges/score.svg" alt="imap-mcp on Glama">
+
 </p>
 
 
