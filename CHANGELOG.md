@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-23
+
+### Changed
+
+- Updated Laravel Framework to 13.46.0, Passport to 13.14.0 and Laravel MCP to 1.4.0.
+- Updated development dependencies and GitHub Actions.
+- Renamed the Turkish README to BENIOKU.md and refreshed the README badges.
+
 ## [1.0.8] - 2026-12-22
 
 ### Added
@@ -131,7 +139,8 @@ First public release.
 - The container refuses to start without `APP_KEY` or with `APP_PORT=9000`.
 - English and Turkish documentation.
 
-[Unreleased]: https://github.com/bahricanli/imap-mcp/compare/v1.0.8...HEAD
+[Unreleased]: https://github.com/bahricanli/imap-mcp/compare/v1.0.9...HEAD
+[1.0.9]: https://github.com/bahricanli/imap-mcp/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/bahricanli/imap-mcp/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/bahricanli/imap-mcp/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/bahricanli/imap-mcp/compare/v1.0.5...v1.0.6
