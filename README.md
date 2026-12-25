@@ -142,4 +142,4 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 Licensed under the [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later).
 
-<a href="https://serverdex.io/server/io-github-bahricanli-imap-mcp?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="IMAP MCP — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/io-github-bahricanli-imap-mcp?utm_source=badge"><img src="https://serverdex.io/brand/badge-light.svg" alt="IMAP MCP — listed on Serverdex" width="123" height="40" loading="lazy"></a>
